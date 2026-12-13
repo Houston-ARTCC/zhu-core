@@ -56,6 +56,7 @@ def update_ctrs(instance, **kwargs):
 
     try:
         if instance.ctrs_id is not None:
+            # VATUSA rejects digits in the middle callsign segment (HOU_46_CTR) on PUT; POST accepts them.
             response = requests.put(
                 f"https://api.vatusa.net/v2/training/record/{instance.ctrs_id}",
                 data=data,
